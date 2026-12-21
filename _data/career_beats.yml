@@ -1,24 +1,23 @@
 # One entry per heartbeat on the home-page ECG strip, in order.
 # `year` is the year this stage began. Use a number (e.g. 2017). Leave it as null
 # and the strip shows "[YEAR]" instead, so a missing year is obvious.
-# Jack to check every line before this goes live.
 
 - label: Cambridge
-  year: null # PLACEHOLDER: year
+  year: 2017
   title: University of Cambridge, Clare College
   body: First-class honours in Physiology, Development and Neuroscience. MB BChir with distinction.
 
+- label: Jersey
+  year: 2023
+  title: Jersey General Hospital
+  body: Resident doctor, then Cardiology Clinical Fellow in Digital Health and Research.
+
 - label: Data science
-  year: null # PLACEHOLDER: year
+  year: 2026
   title: Data science
   body: Postgraduate training in data science.
 
-- label: Jersey
-  year: null # PLACEHOLDER: year
-  title: Jersey General Hospital
-  body: Cardiology Clinical Fellow in Digital Health and Research.
-
 - label: Oxford
-  year: null # PLACEHOLDER: year
+  year: 2026
   title: University of Oxford
-  body: DPhil at the Oxford Centre for Clinical Magnetic Resonance Research (OCMR), Radcliffe Department of Medicine.
+  body: Clinical Research Fellow and DPhil candidate at the Oxford Centre for Clinical Magnetic Resonance Research (OCMR).

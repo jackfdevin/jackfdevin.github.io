@@ -14,22 +14,34 @@
 </script>
 <link rel="stylesheet" href="{{ '/assets/css/ecg.css' | relative_url | bust_file_cache }}">
 
-<section class="ecg" id="ecg" aria-labelledby="ecg-title" data-ecg>
+<section class="ecg" id="ecg" aria-labelledby="ecg-title" data-ecg data-stage-beats="{{ trace.stage_beats | join: ',' }}">
   <div class="ecg__pin">
     <div class="ecg__head">
-      <h2 class="ecg__title" id="ecg-title">Career so far, in lead II</h2>
-      <p class="ecg__readout" aria-live="off">
-        <span class="ecg__readout-label">Year</span>
-        <span class="ecg__year" data-ecg-year>
-          {%- if stages[0].year -%}{{ stages[0].year }}{%- else -%}[YEAR]{%- endif -%}
-        </span>
-      </p>
+      <h2 class="ecg__title" id="ecg-title">Career so far</h2>
+      <div class="ecg__controls">
+        <label class="ecg__rate" data-ecg-rate-wrap>
+          <span class="ecg__rate-label">Rate</span>
+          <input type="range" min="40" max="140" step="5" value="{{ trace.bpm }}" data-ecg-rate>
+          <output class="ecg__rate-value" data-ecg-rate-out>{{ trace.bpm }} bpm</output>
+        </label>
+        <p class="ecg__readout" aria-live="off">
+          <span class="ecg__readout-label">Year</span>
+          <span class="ecg__year" data-ecg-year>
+            {%- if stages[0].year -%}{{ stages[0].year }}{%- else -%}[YEAR]{%- endif -%}
+          </span>
+        </p>
+      </div>
     </div>
 
     <div class="ecg__viewport" tabindex="-1">
-      <div class="ecg__track" data-ecg-track style="--ecg-aspect: {{ trace.width }} / {{ trace.height }}">
+      <div
+        class="ecg__track"
+        data-ecg-track
+        style="--ecg-aspect: {{ trace.width }} / {{ trace.height }}; --ecg-w-ratio: {{ trace.width | times: 1.0 | divided_by: trace.min_width }}"
+      >
         <ol class="ecg__labels" aria-hidden="true">
-          {%- for beat in trace.beats -%}
+          {%- for beat_index in trace.stage_beats -%}
+            {%- assign beat = trace.beats[beat_index] -%}
             {%- assign stage = stages[forloop.index0] -%}
             <li class="ecg__label" style="left: {{ beat.rx | times: 100.0 | divided_by: trace.width }}%">{{ stage.label }}</li>
           {%- endfor -%}
@@ -39,7 +51,7 @@
           viewBox="0 0 {{ trace.width }} {{ trace.height }}"
           preserveAspectRatio="xMidYMid meet"
           role="img"
-          aria-label="An ECG trace in lead II: four sinus beats at about {{ trace.heart_rate_bpm }} beats per minute, one for each career stage listed below."
+          aria-label="An ECG trace in lead II: sinus rhythm at about {{ trace.heart_rate_bpm }} beats per minute, with one labelled beat for each career stage listed below."
         >
           <defs>
             <pattern id="ecg-grid-small" width="1" height="1" patternUnits="userSpaceOnUse">
@@ -102,4 +114,5 @@
     {%- endfor -%}
   </ol>
 </section>
+<script src="{{ '/assets/js/ecg-wave.js' | relative_url | bust_file_cache }}" defer></script>
 <script src="{{ '/assets/js/ecg.js' | relative_url | bust_file_cache }}" defer></script>

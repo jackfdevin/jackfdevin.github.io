@@ -2,7 +2,7 @@
 layout: about
 title: about
 permalink: /
-subtitle: DPhil student, Oxford Centre for Clinical Magnetic Resonance Research (OCMR). Honorary Clinical Research Fellow, Oxford University Hospitals.
+subtitle: Medical doctor. Cambridge medicine graduate. Research fellow and DPhil candidate in cardiovascular medicine at the University of Oxford. Interested in AI, investing, start-ups and entrepreneurship.
 
 ecg: true # the scroll-drawn ECG strip; stages live in _data/career_beats.yml
 
@@ -26,8 +26,8 @@ latest_posts:
 
 I am a clinician and DPhil student at the Oxford Centre for Clinical Magnetic Resonance Research (OCMR), part of the Radcliffe Department of Medicine. I am also an Honorary Clinical Research Fellow at Oxford University Hospitals.
 
-My research uses cardiac MRI to study heart failure, in particular heart failure with preserved ejection fraction. I am also interested in intravenous iron, lipoprotein(a) and the use of AI in clinical care.
+My research uses advanced cardiac magnetic resonance (CMR) to study myocardial energetics in heart failure and cardiometabolic disease, and how they respond to treatment. I am also interested in the use of AI in health and biosecurity.
 
-Before Oxford I was Cardiology Clinical Fellow in Digital Health and Research at Jersey General Hospital. I studied at Clare College, Cambridge, where I took first-class honours in Physiology, Development and Neuroscience and an MB BChir with distinction. I have postgraduate training in data science.
+I was previously a Cardiology Clinical Fellow in Digital Health and Research at Jersey General Hospital. I worked on ISLE-HFpEF, a randomised, placebo-controlled trial of intravenous iron in heart failure with preserved ejection fraction, and FIND-HF LOOP, a cluster randomised trial of NT-proBNP screening for undiagnosed heart failure in primary care.
 
-I co-founded [Attnd AI](/projects/6_attnd_ai/), which predicts outpatient non-attendance, and [AccessUni](/projects/7_accessuni/), which works on widening participation.
+I studied medicine at Clare College, Cambridge, where I took first-class honours in Physiology, Development and Neuroscience and an MB BChir with distinction.

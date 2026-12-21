@@ -21,9 +21,46 @@
 
 .ecg__head {
   display: flex;
-  align-items: baseline;
+  flex-wrap: wrap;
+  align-items: center;
   justify-content: space-between;
-  gap: 1rem;
+  gap: 0.5rem 1rem;
+}
+
+.ecg__controls {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.5rem 1.5rem;
+}
+
+/* Heart-rate slider. It needs JavaScript, so it shows only once the inline script has
+   marked the page (.ecg-js), which happens before first paint: no layout shift. */
+.ecg__rate {
+  display: none;
+  align-items: center;
+  gap: 0.5rem;
+  margin: 0;
+  font-family: var(--ecg-mono);
+  font-size: 0.8rem;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: var(--ecg-ink);
+  white-space: nowrap;
+}
+.ecg-js .ecg__rate {
+  display: flex;
+}
+.ecg__rate input {
+  width: 7.5rem;
+  margin: 0;
+  accent-color: var(--ecg-accent);
+}
+.ecg__rate-value {
+  min-width: 4.2em; /* "140 bpm" without the row shifting */
+  font-variant-numeric: tabular-nums;
+  text-transform: none;
+  letter-spacing: 0.04em;
 }
 
 .ecg__title {
@@ -61,14 +98,16 @@
 }
 
 .ecg__track {
+  /* Paper speed is fixed, so slower rates make a longer strip: --ecg-w-ratio is the
+     trace width over the 90 mm the strip shows at once. */
   position: relative;
-  width: 100%;
+  width: calc(var(--ecg-w-ratio, 1) * 100%);
   padding-top: 1.6rem; /* room for the stage labels */
 }
 
 @media (max-width: 575.98px) {
   .ecg__track {
-    width: 200%;
+    width: calc(var(--ecg-w-ratio, 1) * 200%);
   }
 }
 
@@ -193,13 +232,12 @@
     will-change: transform;
   }
 
-  /* Phone: the strip slides under the pen, so fade its edges like a paper roll. */
-  @media (max-width: 575.98px) {
-    .ecg-js .ecg__viewport {
-      --ecg-fade: linear-gradient(to right, transparent, #000 var(--ecg-fade-l, 0%), #000 calc(100% - var(--ecg-fade-r, 9%)), transparent);
-      -webkit-mask-image: var(--ecg-fade);
-      mask-image: var(--ecg-fade);
-    }
+  /* When the strip is longer than the screen (a phone, or a slow rate) it slides under
+     the pen. ecg.js fades whichever edge has more trace beyond it, like a paper roll. */
+  .ecg-js .ecg__viewport {
+    --ecg-fade: linear-gradient(to right, transparent, #000 var(--ecg-fade-l, 0%), #000 calc(100% - var(--ecg-fade-r, 0%)), transparent);
+    -webkit-mask-image: var(--ecg-fade);
+    mask-image: var(--ecg-fade);
   }
 
   /* A stage's label is underlined in the accent once its beat is written. Labels keep

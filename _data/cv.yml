@@ -1,12 +1,12 @@
 # CV shown at /cv/. Jack to check every line before this goes live.
-# Items marked PLACEHOLDER need a fact from Jack.
+# Source: CV - Jack Devin Sep 26.docx, plus Jack's notes.
 cv:
   name: Jack Devin
-  label: DPhil student and Honorary Clinical Research Fellow
+  label: Clinical Research Fellow and DPhil candidate, University of Oxford
   email: jack.devin@cardiov.ox.ac.uk
   location: Oxford, UK
   image: ""
-  summary: Clinician and DPhil student at the Oxford Centre for Clinical Magnetic Resonance Research (OCMR). I work on cardiac MRI, heart failure and clinical AI.
+  summary: Medical doctor and DPhil candidate in cardiovascular medicine at the Oxford Centre for Clinical Magnetic Resonance Research (OCMR). I use advanced cardiac MRI to study myocardial energetics in heart failure and cardiometabolic disease.
 
   social_networks:
     - network: GitHub
@@ -16,64 +16,94 @@ cv:
 
   sections:
     Education:
-      - institution: University of Oxford
+      - institution: University of Oxford, Reuben College
         location: Oxford, UK
-        area: Oxford Centre for Clinical Magnetic Resonance Research (OCMR), Radcliffe Department of Medicine
+        area: Cardiovascular Medicine, Oxford Centre for Clinical Magnetic Resonance Research (OCMR)
         studyType: DPhil
-        start_date: "[YEAR]" # PLACEHOLDER
+        start_date: 2026
         end_date: present
 
-      - institution: Postgraduate training in data science
-        location: ""
+      - institution: University of St Andrews
+        location: St Andrews, UK
         area: Data Science
         studyType: PGDip
-        start_date: "[YEAR]" # PLACEHOLDER
-        end_date: "[YEAR]" # PLACEHOLDER
+        start_date: 2026
+        end_date: present
 
       - institution: University of Cambridge, Clare College
         location: Cambridge, UK
         area: Medicine
-        studyType: MB BChir, with distinction
-        start_date: "[YEAR]" # PLACEHOLDER
-        end_date: "[YEAR]" # PLACEHOLDER
+        studyType: MB BChir, with distinction (top 10%)
+        start_date: 2020
+        end_date: 2023
 
       - institution: University of Cambridge, Clare College
         location: Cambridge, UK
         area: Physiology, Development and Neuroscience
         studyType: BA, first-class honours
-        start_date: "[YEAR]" # PLACEHOLDER
-        end_date: "[YEAR]" # PLACEHOLDER
+        start_date: 2017
+        end_date: 2020
+        highlights:
+          - Clare College honorary scholarship for academic performance.
 
     Experience:
-      - company: Oxford University Hospitals NHS Foundation Trust
-        position: Honorary Clinical Research Fellow
+      - company: University of Oxford
+        position: Clinical Research Fellow
         location: Oxford, UK
-        start_date: "[YEAR]" # PLACEHOLDER
+        start_date: 2026-08
         end_date: present
+        summary: Research fellow at OCMR, working on cardiovascular imaging and cardiometabolic medicine.
 
       - company: Jersey General Hospital
         position: Cardiology Clinical Fellow in Digital Health and Research
         location: St Helier, Jersey
-        start_date: "[YEAR]" # PLACEHOLDER
-        end_date: "[YEAR]" # PLACEHOLDER
+        start_date: 2025-08
+        end_date: 2026-08
+        highlights:
+          - Lead on-site researcher for FIND-HF LOOP and ISLE-HFpEF. Recruited over 60 patients across 4 GP practices to Jersey's first cluster randomised trial.
+          - Set up projects on machine learning for did-not-attend (DNA) risk and on wearables to predict heart failure decompensation.
 
-      - company: Attnd AI
-        position: Co-founder
-        summary: Predicting outpatient non-attendance.
-        start_date: "[YEAR]" # PLACEHOLDER
-        end_date: present
+      - company: Emerald Health
+        position: Clinical Lead
+        start_date: 2025-05
+        end_date: 2026-06
+        summary: Preventative health start-up. Worked with engineers on the generative AI biological age model, improving its estimates by 11%, and on personalised reports from large language models.
 
-      - company: AccessUni
-        position: Co-founder
-        summary: Widening participation in higher education.
-        start_date: "[YEAR]" # PLACEHOLDER
-        end_date: present
+      - company: Jersey General Hospital
+        position: Resident Doctor
+        location: St Helier, Jersey
+        start_date: 2023-08
+        end_date: 2025-08
+        summary: Rotations across medicine, surgery, emergency medicine and anaesthetics with ICU. Led 3 clinical audits.
+
+      - company: Octiocor
+        position: Intern, AI in coronary imaging
+        start_date: 2023-05
+        end_date: 2023-07
+        summary: Start-up developing AI software for intracoronary optical coherence tomography. Built the research case for grant and funding applications.
+
+      - company: EnterpriseTech, Cambridge Judge Business School
+        position: Team Lead, AI in drug discovery
+        location: Cambridge, UK
+        start_date: 2023-02
+        end_date: 2023-06
+        summary: Led a team of 6 advising Sentinal4D, an AI drug screening platform from the Institute of Cancer Research, on go-to-market strategy ahead of pre-seed funding.
+
+    Societies and Responsibilities:
+      - bullet: "**BMA Representative**, Jersey General Hospital (2023 to present). Representing about 70 resident doctors at the Local Negotiating Committee."
+      - bullet: "**Co-President**, Cambridge University Clinical Society (2023). Co-led a committee of 15 for a 1,000-member student body and managed a £40,000 budget."
+      - bullet: "**President**, Clare College Table Tennis (2020 to 2023)."
+      - bullet: "**Varsity**, Cambridge MMA and Brazilian Jiu-Jitsu (2019 to 2020)."
+      - bullet: "**Co-President**, CCMVS (2018 to 2019)."
 
     Interests:
-      - name: Research
+      - name: Research and other interests
         keywords:
-          - Cardiac MRI
-          - Heart failure with preserved ejection fraction
-          - Intravenous iron
-          - Lipoprotein(a)
-          - Clinical AI and digital health
+          - Cardiac imaging
+          - Heart failure
+          - Cardiometabolic disease
+          - AI in healthcare
+          - Biosecurity
+          - Investing
+          - Entrepreneurship
+          - Personal finance

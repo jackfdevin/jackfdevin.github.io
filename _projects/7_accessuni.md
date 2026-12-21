@@ -1,11 +1,9 @@
 ---
 layout: page
 title: AccessUni
-description: Co-founder. Widening participation in higher education.
-importance: 2
-category: ventures
+description: University preparation courses, targeted primarily at schools in disadvantaged areas.
+importance: 1
+category: retired
 ---
 
-AccessUni works on widening participation in higher education. I co-founded it.
-
-[PLACEHOLDER: what AccessUni does, who it helps and a link.]
+AccessUni ran university preparation courses, targeted primarily at schools in disadvantaged areas. It worked with Aspire Liverpool, a Liverpool social mobility charity, and its events reached more than 300 students.
