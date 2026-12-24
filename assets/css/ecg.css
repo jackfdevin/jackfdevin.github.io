@@ -1,0 +1,301 @@
+/* Home-page ECG strip. Loaded by _includes/ecg_strip.liquid on the home page only.
+   Colours come from al-folio's theme variables, so light and dark themes both work.
+   Default (no JS, or reduced motion): the full trace drawn and every stage listed.
+   .ecg-js + motion allowed: a pinned strip that draws as the page scrolls. */
+
+.ecg {
+  --ecg-accent: var(--global-theme-color);
+  --ecg-ink: var(--global-text-color);
+  --ecg-muted: var(--global-text-color-light);
+  --ecg-nav: 57px; /* al-folio's fixed navbar */
+  --ecg-mono: ui-monospace, "SFMono-Regular", Menlo, Consolas, "Liberation Mono", monospace;
+  position: relative;
+  margin: 1.5rem 0 2.5rem;
+}
+
+.ecg__pin {
+  display: flex;
+  flex-direction: column;
+  gap: 0.75rem;
+}
+
+.ecg__head {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.5rem 1rem;
+}
+
+.ecg__controls {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.5rem 1.5rem;
+}
+
+/* Heart-rate slider. It needs JavaScript, so it shows only once the inline script has
+   marked the page (.ecg-js), which happens before first paint: no layout shift. */
+.ecg__rate {
+  display: none;
+  align-items: center;
+  gap: 0.5rem;
+  margin: 0;
+  font-family: var(--ecg-mono);
+  font-size: 0.8rem;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: var(--ecg-ink);
+  white-space: nowrap;
+}
+.ecg-js .ecg__rate {
+  display: flex;
+}
+.ecg__rate input {
+  width: 7.5rem;
+  margin: 0;
+  accent-color: var(--ecg-accent);
+}
+.ecg__rate-value {
+  min-width: 4.2em; /* "140 bpm" without the row shifting */
+  font-variant-numeric: tabular-nums;
+  text-transform: none;
+  letter-spacing: 0.04em;
+}
+
+.ecg__title {
+  margin: 0;
+  font-size: 0.8rem;
+  font-weight: 500;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: var(--ecg-ink);
+}
+
+.ecg__readout {
+  margin: 0;
+  font-family: var(--ecg-mono);
+  font-size: 0.8rem;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: var(--ecg-ink);
+  white-space: nowrap;
+}
+
+.ecg__year {
+  margin-left: 0.4em;
+  font-variant-numeric: tabular-nums;
+  color: var(--ecg-ink);
+}
+
+/* The strip. On a phone it is twice the screen wide, so two beats fit at a time
+   and the P and T waves stay readable. Without the scroll effect it scrolls sideways. */
+.ecg__viewport {
+  overflow-x: auto;
+  overscroll-behavior-x: contain;
+  scrollbar-width: thin;
+  outline: none;
+}
+
+.ecg__track {
+  /* Paper speed is fixed, so slower rates make a longer strip: --ecg-w-ratio is the
+     trace width over the 90 mm the strip shows at once. */
+  position: relative;
+  width: calc(var(--ecg-w-ratio, 1) * 100%);
+  padding-top: 1.6rem; /* room for the stage labels */
+}
+
+@media (max-width: 575.98px) {
+  .ecg__track {
+    width: calc(var(--ecg-w-ratio, 1) * 200%);
+  }
+}
+
+.ecg__labels {
+  position: absolute;
+  inset: 0 0 auto 0;
+  height: 1.6rem;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.ecg__label {
+  position: absolute;
+  top: 0;
+  transform: translateX(-50%);
+  font-family: var(--ecg-mono);
+  font-size: 0.72rem;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  white-space: nowrap;
+  color: var(--ecg-ink);
+}
+
+.ecg__svg {
+  display: block;
+  width: 100%;
+  height: auto;
+  aspect-ratio: var(--ecg-aspect);
+  overflow: visible;
+}
+
+.ecg__grid-small,
+.ecg__grid-large {
+  fill: none;
+  stroke: var(--ecg-accent);
+  vector-effect: non-scaling-stroke;
+}
+.ecg__grid-small {
+  stroke-width: 0.5px;
+  stroke-opacity: 0.09;
+}
+.ecg__grid-large {
+  stroke-width: 1px;
+  stroke-opacity: 0.16;
+}
+
+.ecg__ghost path {
+  fill: none;
+  stroke: var(--ecg-ink);
+  stroke-opacity: 0.1;
+  stroke-width: 0.2;
+  stroke-linejoin: round;
+}
+
+.ecg__beats path {
+  fill: none;
+  stroke: var(--ecg-accent);
+  stroke-width: 0.28;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+
+.ecg__pen {
+  display: none;
+}
+.ecg__pen-halo {
+  fill: var(--ecg-accent);
+  opacity: 0.22;
+}
+.ecg__pen-tip {
+  fill: var(--ecg-accent);
+}
+
+.ecg__caption,
+.ecg__steps {
+  display: none;
+}
+
+.ecg__list {
+  margin: 0.5rem 0 0;
+  padding: 0;
+  list-style: none;
+}
+.ecg__list li {
+  display: grid;
+  grid-template-columns: 4.5rem 1fr;
+  gap: 0.75rem;
+  padding: 0.4rem 0;
+  border-top: 1px solid var(--global-divider-color);
+}
+.ecg__list-year {
+  font-family: var(--ecg-mono);
+  font-size: 0.85rem;
+  font-variant-numeric: tabular-nums;
+  color: var(--ecg-ink);
+}
+
+/* ------------------------------------------------------------ scroll-drawn version */
+
+@media (prefers-reduced-motion: no-preference) {
+  .ecg-js .ecg {
+    height: 300svh;
+    margin-bottom: 0;
+  }
+
+  /* The pinned block is only as tall as its content. ecg.js sets --ecg-pin-top so the
+     block sits centred under the navbar while pinned; at the top of the page it sits
+     straight under the name, with no gap. */
+  .ecg-js .ecg__pin {
+    position: sticky;
+    top: var(--ecg-pin-top, calc(var(--ecg-nav) + 8px));
+    padding: 0.75rem 0;
+    background: var(--global-bg-color);
+  }
+
+  .ecg-js .ecg__viewport {
+    overflow: hidden;
+  }
+
+  .ecg-js .ecg__track {
+    will-change: transform;
+  }
+
+  /* When the strip is longer than the screen (a phone, or a slow rate) it slides under
+     the pen. ecg.js fades whichever edge has more trace beyond it, like a paper roll. */
+  .ecg-js .ecg__viewport {
+    --ecg-fade: linear-gradient(to right, transparent, #000 var(--ecg-fade-l, 0%), #000 calc(100% - var(--ecg-fade-r, 0%)), transparent);
+    -webkit-mask-image: var(--ecg-fade);
+    mask-image: var(--ecg-fade);
+  }
+
+  /* A stage's label is underlined in the accent once its beat is written. Labels keep
+     full text contrast either way. */
+  .ecg-js .ecg__label {
+    padding-bottom: 2px;
+    border-bottom: 2px solid transparent;
+  }
+  .ecg-js .ecg__label.is-reached {
+    border-bottom-color: var(--ecg-accent);
+  }
+
+  .ecg-js .ecg__beats path {
+    stroke-dasharray: 1 2;
+    stroke-dashoffset: 1;
+  }
+
+  .ecg-js .ecg__pen {
+    display: inline;
+  }
+
+  .ecg-js .ecg__caption {
+    display: block;
+    min-height: 4.6em; /* two lines of body text, so the page below never jumps */
+  }
+  .ecg__caption-title {
+    margin: 0;
+    font-weight: 500;
+    color: var(--ecg-ink);
+  }
+  .ecg__caption-body {
+    margin: 0.15rem 0 0;
+    color: var(--ecg-ink);
+  }
+
+  .ecg-js .ecg__steps {
+    display: flex;
+    gap: 0.35rem;
+    margin: 0;
+    padding: 0;
+    list-style: none;
+  }
+  .ecg__steps li {
+    width: 1.5rem;
+    height: 2px;
+    background: var(--global-divider-color);
+  }
+  .ecg__steps li.is-on {
+    background: var(--ecg-accent);
+  }
+
+  .ecg-js .ecg__list {
+    display: none;
+  }
+}
+
+/* Links inside the home-page bio: underline them so they don't rely on colour alone. */
+.post article .clearfix p a {
+  text-decoration: underline;
+  text-underline-offset: 0.15em;
+}
