@@ -18,15 +18,13 @@ cv:
     Education:
       - institution: University of Oxford, Reuben College
         location: Oxford, UK
-        area: Cardiovascular Medicine, Oxford Centre for Clinical Magnetic Resonance Research (OCMR)
+        area: Cardiovascular medicine, Oxford Centre for Clinical Magnetic Resonance Research (OCMR)
         studyType: DPhil
         start_date: 2026
         end_date: present
 
-      - institution: University of St Andrews
-        location: St Andrews, UK
-        area: Data Science
-        studyType: PGDip
+      - area: Data science
+        studyType: Postgraduate training
         start_date: 2026
         end_date: present
 
@@ -52,7 +50,8 @@ cv:
         location: Oxford, UK
         start_date: 2026-08
         end_date: present
-        summary: Research fellow at OCMR, working on cardiovascular imaging and cardiometabolic medicine.
+        highlights:
+          - Research fellow at OCMR, working on cardiovascular imaging and cardiometabolic medicine.
 
       - company: Jersey General Hospital
         position: Cardiology Clinical Fellow in Digital Health and Research
@@ -65,45 +64,53 @@ cv:
 
       - company: Emerald Health
         position: Clinical Lead
+        location: Remote
         start_date: 2025-05
         end_date: 2026-06
-        summary: Preventative health start-up. Worked with engineers on the generative AI biological age model, improving its estimates by 11%, and on personalised reports from large language models.
+        highlights:
+          - Preventative health start-up. Worked with engineers on the generative AI biological age model, improving its estimates by 11%, and on personalised reports from large language models.
 
       - company: Jersey General Hospital
         position: Resident Doctor
         location: St Helier, Jersey
         start_date: 2023-08
         end_date: 2025-08
-        summary: Rotations across medicine, surgery, emergency medicine and anaesthetics with ICU. Led 3 clinical audits.
+        highlights:
+          - Rotations across medicine, surgery, emergency medicine and anaesthetics with ICU. Led 3 clinical audits.
 
       - company: Octiocor
         position: Intern, AI in coronary imaging
+        location: Cambridge, UK
         start_date: 2023-05
         end_date: 2023-07
-        summary: Start-up developing AI software for intracoronary optical coherence tomography. Built the research case for grant and funding applications.
+        highlights:
+          - Start-up developing AI software for intracoronary optical coherence tomography. Built the research case for grant and funding applications.
 
       - company: EnterpriseTech, Cambridge Judge Business School
         position: Team Lead, AI in drug discovery
         location: Cambridge, UK
         start_date: 2023-02
         end_date: 2023-06
-        summary: Led a team of 6 advising Sentinal4D, an AI drug screening platform from the Institute of Cancer Research, on go-to-market strategy ahead of pre-seed funding.
+        highlights:
+          - Led a team of 6 advising Sentinal4D, an AI drug screening platform from the Institute of Cancer Research, on go-to-market strategy ahead of pre-seed funding.
 
+    # The CV gem has no template for this section, so each line carries the same date badge
+    # the Experience section uses.
     Societies and Responsibilities:
-      - bullet: "**BMA Representative**, Jersey General Hospital (2023 to present). Representing about 70 resident doctors at the Local Negotiating Committee."
-      - bullet: "**Co-President**, Cambridge University Clinical Society (2023). Co-led a committee of 15 for a 1,000-member student body and managed a £40,000 budget."
-      - bullet: "**President**, Clare College Table Tennis (2020 to 2023)."
-      - bullet: "**Varsity**, Cambridge MMA and Brazilian Jiu-Jitsu (2019 to 2020)."
-      - bullet: "**Co-President**, CCMVS (2018 to 2019)."
+      - bullet: '<style>#societies-and-responsibilities + .card li { list-style: none; }</style><span class="badge font-weight-bold danger-color-dark text-uppercase align-middle" style="min-width: 100px; margin-right: 0.75rem">2023 - Present</span>**BMA Representative**, Jersey General Hospital'
+      - bullet: '<span class="badge font-weight-bold danger-color-dark text-uppercase align-middle" style="min-width: 100px; margin-right: 0.75rem">2023</span>**Co-President**, Cambridge University Clinical Society'
+      - bullet: '<span class="badge font-weight-bold danger-color-dark text-uppercase align-middle" style="min-width: 100px; margin-right: 0.75rem">2020 - 2023</span>**President**, Clare College Table Tennis'
+      - bullet: '<span class="badge font-weight-bold danger-color-dark text-uppercase align-middle" style="min-width: 100px; margin-right: 0.75rem">2019 - 2020</span>**Varsity**, Cambridge MMA and Brazilian Jiu-Jitsu'
+      - bullet: '<span class="badge font-weight-bold danger-color-dark text-uppercase align-middle" style="min-width: 100px; margin-right: 0.75rem">2018 - 2019</span>**Co-President**, Clare College Medical and Veterinary Society'
 
     Interests:
       - name: Research and other interests
         keywords:
-          - Cardiac imaging
-          - Heart failure
-          - Cardiometabolic disease
+          - cardiac imaging
+          - heart failure
+          - cardiometabolic disease
           - AI in healthcare
-          - Biosecurity
-          - Investing
-          - Entrepreneurship
-          - Personal finance
+          - biosecurity
+          - investing
+          - entrepreneurship
+          - personal finance

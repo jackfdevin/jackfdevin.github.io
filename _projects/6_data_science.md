@@ -1,9 +1,7 @@
 ---
 layout: page
 title: Data science
-description: Postgraduate study in data science at the University of St Andrews.
+description: Postgraduate training in data science.
 importance: 3
 category: hibernating
 ---
-
-Postgraduate study in data science at the University of St Andrews.

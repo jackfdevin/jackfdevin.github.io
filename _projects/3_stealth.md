@@ -1,9 +1,7 @@
 ---
 layout: page
-title: Stealth venture
+title: Clinical trials
 description: Solving inefficiencies in clinical trials.
 importance: 1
 category: stealth
 ---
-
-Solving inefficiencies in clinical trials. More to share soon.

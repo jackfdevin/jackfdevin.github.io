@@ -6,7 +6,8 @@ description: Research and ventures.
 nav: true
 nav_order: 3
 # Each section lists the project categories it shows, in order. A section with
-# subsections shows each category under its own smaller heading.
+# subsections shows each category under its own smaller heading. Each project is a
+# title and one sentence, from _projects/; `redirect` adds a link to its website.
 sections:
   - title: research
     categories: [research]
@@ -20,44 +21,78 @@ sections:
         category: retired
 ---
 
-<!-- pages/projects.md -->
-<div class="projects">
+<div class="project-list">
 {% for section in page.sections %}
-  <a id="{{ section.title | slugify }}" href=".#{{ section.title | slugify }}">
-    <h2 class="category">{{ section.title }}</h2>
-  </a>
+  <h2 class="project-list__section" id="{{ section.title | slugify }}">{{ section.title }}</h2>
   {% if section.subsections %}
-    {% for sub in section.subsections %}
-      {% assign sub_projects = site.projects | where: "category", sub.category | sort: "importance" %}
-      {% if sub_projects.size > 0 %}
-      <h3 class="project-subsection">{{ sub.title }}</h3>
-      <div class="row row-cols-1 row-cols-md-3">
-        {% for project in sub_projects %}
-          {% include projects.liquid %}
-        {% endfor %}
-      </div>
-      {% endif %}
-    {% endfor %}
+    {% assign groups = section.subsections %}
   {% else %}
-    {% for category in section.categories %}
-      {% assign cat_projects = site.projects | where: "category", category | sort: "importance" %}
-      <div class="row row-cols-1 row-cols-md-3">
-        {% for project in cat_projects %}
-          {% include projects.liquid %}
-        {% endfor %}
-      </div>
-    {% endfor %}
+    {% assign groups = section.categories %}
   {% endif %}
+  {% for group in groups %}
+    {% if group.category %}
+      {% assign category = group.category %}
+      <h3 class="project-list__sub">{{ group.title }}</h3>
+    {% else %}
+      {% assign category = group %}
+    {% endif %}
+    {% assign items = site.projects | where: "category", category | sort: "importance" %}
+    <ul class="project-list__items">
+      {% for project in items %}
+        <li>
+          <span class="project-list__title">{{ project.title }}</span>
+          <span class="project-list__desc">{{ project.description }}</span>
+          {% if project.redirect %}
+            {% assign host = project.redirect | remove: 'https://' | remove: 'http://' | remove: 'www.' | split: '/' | first %}
+            <a class="project-list__link" href="{{ project.redirect }}">{{ host }}</a>
+          {% endif %}
+        </li>
+      {% endfor %}
+    </ul>
+  {% endfor %}
 {% endfor %}
 </div>
 
 <style>
-  .project-subsection {
-    margin: 1.75rem 0 0.75rem;
-    font-size: 0.95rem;
+  .project-list__section {
+    margin: 2.5rem 0 0.5rem;
+    padding-bottom: 0.35rem;
+    font-size: 1.5rem;
+    font-weight: 400;
+    border-bottom: 1px solid var(--global-divider-color);
+  }
+  .project-list__section:first-child {
+    margin-top: 1rem;
+  }
+  .project-list__sub {
+    margin: 1.5rem 0 0.25rem;
+    font-size: 0.8rem;
     font-weight: 500;
     letter-spacing: 0.08em;
     text-transform: uppercase;
     color: var(--global-text-color);
+  }
+  .project-list__items {
+    list-style: none;
+    margin: 0;
+    padding: 0;
+  }
+  .project-list__items li {
+    padding: 0.6rem 0;
+  }
+  .project-list__items li + li {
+    border-top: 1px solid var(--global-divider-color);
+  }
+  .project-list__title {
+    display: block;
+    font-weight: 500;
+  }
+  .project-list__desc {
+    color: var(--global-text-color);
+  }
+  .project-list__link {
+    margin-left: 0.35rem;
+    font-size: 0.9em;
+    text-decoration: underline;
   }
 </style>

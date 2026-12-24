@@ -10,8 +10,7 @@ contact_note: >
   Email is the best way to reach me.
 description: > # the ">" symbol means to ignore newlines until "footer_text:"
   Jack Devin. DPhil student at the Oxford Centre for Clinical Magnetic Resonance Research (OCMR), University of Oxford. Cardiac MRI, heart failure and clinical AI.
-footer_text: >
-  Built with Jekyll and al-folio. Hosted by GitHub Pages.
+footer_text: ""
 keywords: Jack Devin, cardiology, cardiac MRI, OCMR, heart failure, HFpEF, clinical AI, digital health, Oxford # add your own keywords or leave empty
 lang: en # the language of your site (for example: en, fr, cn, ru, etc.)
 icon: 🫀 # the emoji used as the favicon (alternatively, provide image name in /assets/img/)
@@ -194,7 +193,7 @@ collections:
       layout: post
     output: true
   projects:
-    output: true
+    output: false # projects are listed on /projects/ only, with no page of their own
   teachings:
     output: true
 

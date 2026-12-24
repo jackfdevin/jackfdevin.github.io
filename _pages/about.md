@@ -10,9 +10,6 @@ profile:
   align: right
   image: prof_pic.jpg
   image_circular: false
-  more_info: >
-    <p>OCMR, Radcliffe Department of Medicine</p>
-    <p>University of Oxford</p>
 
 selected_papers: true # papers marked selected={true} in _bibliography/papers.bib
 social: true
@@ -30,4 +27,4 @@ My research uses advanced cardiac magnetic resonance (CMR) to study myocardial e
 
 I was previously a Cardiology Clinical Fellow in Digital Health and Research at Jersey General Hospital. I worked on ISLE-HFpEF, a randomised, placebo-controlled trial of intravenous iron in heart failure with preserved ejection fraction, and FIND-HF LOOP, a cluster randomised trial of NT-proBNP screening for undiagnosed heart failure in primary care.
 
-I studied medicine at Clare College, Cambridge, where I took first-class honours in Physiology, Development and Neuroscience and an MB BChir with distinction.
+I studied medicine at Clare College, Cambridge, where I achieved first-class honours in Physiology, Development and Neuroscience and an MB BChir with distinction.
