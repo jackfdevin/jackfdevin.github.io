@@ -94,14 +94,14 @@ cv:
         highlights:
           - Led a team of 6 advising Sentinal4D, an AI drug screening platform from the Institute of Cancer Research, on go-to-market strategy ahead of pre-seed funding.
 
-    # The CV gem has no template for this section, so each line carries the same date badge
-    # the Experience section uses.
+    # The CV gem has no template for this section. Each entry is a date badge like the
+    # Experience section's, the role and organisation, and an optional short description.
     Societies and Responsibilities:
-      - bullet: '<style>#societies-and-responsibilities + .card li { list-style: none; }</style><span class="badge font-weight-bold danger-color-dark text-uppercase align-middle" style="min-width: 100px; margin-right: 0.75rem">2023 - Present</span>**BMA Representative**, Jersey General Hospital'
-      - bullet: '<span class="badge font-weight-bold danger-color-dark text-uppercase align-middle" style="min-width: 100px; margin-right: 0.75rem">2023</span>**Co-President**, Cambridge University Clinical Society'
-      - bullet: '<span class="badge font-weight-bold danger-color-dark text-uppercase align-middle" style="min-width: 100px; margin-right: 0.75rem">2020 - 2023</span>**President**, Clare College Table Tennis'
-      - bullet: '<span class="badge font-weight-bold danger-color-dark text-uppercase align-middle" style="min-width: 100px; margin-right: 0.75rem">2019 - 2020</span>**Varsity**, Cambridge MMA and Brazilian Jiu-Jitsu'
-      - bullet: '<span class="badge font-weight-bold danger-color-dark text-uppercase align-middle" style="min-width: 100px; margin-right: 0.75rem">2018 - 2019</span>**Co-President**, Clare College Medical and Veterinary Society'
+      - bullet: '<style>#societies-and-responsibilities + .card li { list-style: none; } .soc { display: flex; gap: 0.75rem; align-items: flex-start; } .soc > .badge { flex: 0 0 100px; justify-content: center; margin-top: 0.2rem; } .soc__blurb { display: block; font-size: 0.9rem; margin-top: 0.15rem; } @media (max-width: 575.98px) { #societies-and-responsibilities + .card ul { padding-left: 0; } .soc { flex-direction: column; gap: 0.35rem; } .soc > .badge { flex: none; margin-top: 0; } }</style><div class="soc"><span class="badge font-weight-bold danger-color-dark text-uppercase">2023 - Present</span><div><strong>BMA Representative</strong>, Jersey General Hospital<span class="soc__blurb">Representing about 70 resident doctors at the Local Negotiating Committee.</span></div></div>'
+      - bullet: '<div class="soc"><span class="badge font-weight-bold danger-color-dark text-uppercase">2023</span><div><strong>Co-President</strong>, Cambridge University Clinical Society<span class="soc__blurb">Co-led a committee of 15 for a 1,000-member student body and managed a £40,000 budget.</span></div></div>'
+      - bullet: '<div class="soc"><span class="badge font-weight-bold danger-color-dark text-uppercase">2020 - 2023</span><div><strong>President</strong>, Clare College Table Tennis</div></div>'
+      - bullet: '<div class="soc"><span class="badge font-weight-bold danger-color-dark text-uppercase">2019 - 2020</span><div><strong>Varsity</strong>, Cambridge MMA and Brazilian Jiu-Jitsu</div></div>'
+      - bullet: '<div class="soc"><span class="badge font-weight-bold danger-color-dark text-uppercase">2018 - 2019</span><div><strong>Co-President</strong>, Clare College Medical and Veterinary Society</div></div>'
 
     Interests:
       - name: Research and other interests
